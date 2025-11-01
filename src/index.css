@@ -1,0 +1,199 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ASTRAL WAVE Records Design System - Electronic Music Label */
+
+@layer base {
+  :root {
+    /* Base Colors - Black and white theme */
+    --background: 0 0% 0%;         /* Pure black background */
+    --foreground: 0 0% 100%;       /* Pure white text */
+    
+    /* Card and Surface Colors */
+    --card: 0 0% 5%;               /* Very dark grey for cards */
+    --card-foreground: 0 0% 95%;
+    
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Primary Colors - White/Grey theme */
+    --primary: 0 0% 100%;          /* White primary */
+    --primary-foreground: 0 0% 0%; /* Black text on white */
+    --primary-glow: 0 0% 90%;      /* Light grey for glows */
+    
+    /* Secondary Colors - Dark greys */
+    --secondary: 0 0% 15%;         /* Dark grey for secondary elements */
+    --secondary-foreground: 0 0% 90%;
+    
+    /* Accent Colors - White/Grey accents */
+    --accent: 0 0% 100%;           /* White accent */
+    --accent-foreground: 0 0% 0%;  /* Black text */
+    --accent-glow: 0 0% 85%;
+    
+    /* Muted Colors */
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 65%;
+    
+    /* Alert Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Border and Input Colors */
+    --border: 0 0% 20%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 100%;
+    
+    /* Component Radius */
+    --radius: 0.5rem;
+    
+    /* Black and White Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(0, 0%, 100%), hsl(0, 0%, 85%));
+    --gradient-secondary: linear-gradient(135deg, hsl(0, 0%, 15%), hsl(0, 0%, 25%));
+    --gradient-hero: linear-gradient(135deg, hsl(0, 0%, 0%) 0%, hsl(0, 0%, 5%) 100%);
+    
+    /* Shadows and Glows */
+    --shadow-glow: 0 0 40px hsl(0, 0%, 100%, 0.2);
+    --shadow-card: 0 4px 24px hsl(0, 0%, 0%, 0.8);
+    --shadow-elevated: 0 8px 40px hsl(0, 0%, 0%, 0.9);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 20px hsl(0, 0%, 100%, 0.3);
+  }
+  
+  /* Card Hover Effects */
+  .card-hover {
+    transition: var(--transition-smooth);
+  }
+  
+  .card-hover:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-elevated);
+  }
+  
+  /* Button Variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground;
+    @apply hover:bg-primary/90 hover:shadow-lg hover:scale-105 transition-all duration-200;
+    @apply border border-primary/20 rounded-lg px-6 py-3 font-medium;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary/50 text-secondary-foreground border border-border;
+    @apply hover:bg-secondary/70 hover:scale-105 transition-all duration-200;
+    @apply rounded-lg px-6 py-3 font-medium;
+  }
+  
+  .btn-outline {
+    @apply border border-primary/50 text-primary bg-transparent;
+    @apply hover:bg-primary hover:text-primary-foreground hover:scale-105;
+    @apply transition-all duration-200 rounded-lg px-6 py-3 font-medium;
+  }
+  
+  /* Music Card Styles */
+  .music-card {
+    @apply bg-card border border-border rounded-lg overflow-hidden;
+    @apply hover:border-primary/30 transition-all duration-300;
+    @apply cursor-pointer;
+  }
+  
+  .music-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px hsl(0, 0%, 0%, 0.5);
+  }
+  
+  /* Artist Card Styles */
+  .artist-card {
+    @apply relative overflow-hidden rounded-lg aspect-square;
+    @apply border border-border cursor-pointer;
+  }
+  
+  .artist-card::after {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent;
+    content: '';
+    opacity: 0.7;
+    transition: var(--transition-smooth);
+  }
+  
+  .artist-card:hover::after {
+    opacity: 0.9;
+  }
+  
+  /* Navigation Styles */
+  .nav-link {
+    @apply text-foreground/80 hover:text-foreground transition-colors duration-200;
+    @apply relative font-medium;
+  }
+  
+  .nav-link.active {
+    @apply text-primary;
+  }
+  
+  .nav-link::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-primary transition-all duration-300;
+    content: '';
+  }
+  
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  /* Marquee Animation */
+  .marquee {
+    display: flex;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
